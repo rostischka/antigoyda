@@ -1,0 +1,522 @@
+<!-- Плашка голосования -->
+<div id="votingWidget" class="voting-widget">
+    <div class="voting-container">
+        <div class="voting-header">
+            <h3>📊 Голосование</h3>
+            <button class="close-btn" onclick="closeVoting()">✕</button>
+        </div>
+        
+        <div class="voting-question">
+            <p>Вы хотите закрыть этот сайт?</p>
+        </div>
+
+        <div class="voting-options">
+            <div class="vote-option">
+                <input type="radio" id="voteYes" name="voteSite" value="yes" onchange="updateVotes('yes')">
+                <label for="voteYes">
+                    <span class="vote-label">👍 Да, закрыть</span>
+                    <span class="vote-count" id="countYes">0</span>
+                </label>
+            </div>
+
+            <div class="vote-option">
+                <input type="radio" id="voteNo" name="voteSite" value="no" onchange="updateVotes('no')">
+                <label for="voteNo">
+                    <span class="vote-label">👎 Нет, оставить</span>
+                    <span class="vote-count" id="countNo">0</span>
+                </label>
+            </div>
+
+            <div class="vote-option">
+                <input type="radio" id="voteAbstain" name="voteSite" value="abstain" onchange="updateVotes('abstain')">
+                <label for="voteAbstain">
+                    <span class="vote-label">🤷 Воздержаться</span>
+                    <span class="vote-count" id="countAbstain">0</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="voting-results">
+            <div class="progress-bar" id="progressYes"></div>
+            <div class="progress-bar" id="progressNo"></div>
+            <div class="progress-bar" id="progressAbstain"></div>
+        </div>
+
+        <div class="voting-stats">
+            <p id="statsText">Всего голосов: <strong>0</strong></p>
+            <p id="percentText"></p>
+        </div>
+
+        <div class="voting-footer">
+            <button class="btn-reset" onclick="resetVotes()">Очистить результаты</button>
+            <button class="btn-submit" onclick="submitVote()">Отправить голос</button>
+        </div>
+    </div>
+</div>
+
+<style>
+/* ПЛАШКА ГОЛОСОВАНИЯ */
+.voting-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10000;
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.voting-container {
+    background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+    border: 2px solid #3b82f6;
+    border-radius: 12px;
+    padding: 20px;
+    width: 320px;
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.2);
+}
+
+.voting-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #3b82f6;
+    padding-bottom: 10px;
+}
+
+.voting-header h3 {
+    margin: 0;
+    color: #1e3a8a;
+    font-size: 1.1em;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.3em;
+    cursor: pointer;
+    color: #3b82f6;
+    padding: 0 5px;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    transform: rotate(90deg);
+    color: #d32f2f;
+}
+
+.voting-question {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.voting-question p {
+    color: #1e3a8a;
+    font-weight: 600;
+    margin: 0;
+    font-size: 1em;
+}
+
+.voting-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.vote-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vote-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #3b82f6;
+}
+
+.vote-option label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+    cursor: pointer;
+    padding: 10px;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #e0e7ff;
+    transition: all 0.3s ease;
+}
+
+.vote-option input[type="radio"]:checked + label {
+    background: #dbeafe;
+    border-color: #3b82f6;
+    font-weight: 600;
+}
+
+.vote-label {
+    font-size: 0.95em;
+    color: #1f2937;
+}
+
+.vote-count {
+    background: #3b82f6;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    font-weight: 600;
+    min-width: 30px;
+    text-align: center;
+}
+
+.voting-results {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    height: 6px;
+    background: #e0e7ff;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.voting-stats {
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    margin-bottom: 15px;
+    border: 1px solid #e0e7ff;
+}
+
+.voting-stats p {
+    margin: 5px 0;
+    color: #1f2937;
+    font-size: 0.9em;
+}
+
+.voting-stats strong {
+    color: #3b82f6;
+    font-weight: 700;
+}
+
+.voting-footer {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-reset,
+.btn-submit {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+}
+
+.btn-reset {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-reset:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+
+.btn-submit {
+    background: #10b981;
+    color: white;
+}
+
+.btn-submit:hover {
+    background: #059669;
+    transform: translateY(-2px);
+}
+
+/* Мобильная версия */
+@media (max-width: 480px) {
+    .voting-widget {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+    }
+
+    .voting-container {
+        width: 100%;
+    }
+
+    .voting-header h3 {
+        font-size: 1em;
+    }
+
+    .vote-label {
+        font-size: 0.9em;
+    }
+
+    .voting-footer {
+        flex-direction: column;
+    }
+}
+
+/* Тема для бара */
+.bar-theme .voting-container {
+    background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+    border-color: #b8860b;
+}
+
+.bar-theme .voting-header {
+    border-bottom-color: #b8860b;
+}
+
+.bar-theme .voting-header h3 {
+    color: #b8860b;
+}
+
+.bar-theme .vote-option label {
+    border-color: #b8860b;
+    color: #b8860b;
+}
+
+.bar-theme .vote-option input[type="radio"]:checked + label {
+    background: #3d3d3d;
+    border-color: #b8860b;
+}
+
+.bar-theme .vote-count {
+    background: #b8860b;
+}
+
+.bar-theme .voting-stats {
+    border-color: #b8860b;
+}
+
+.bar-theme .btn-submit {
+    background: #b8860b;
+}
+
+.bar-theme .btn-submit:hover {
+    background: #a0750a;
+}
+</style>
+
+<script>
+// Данные голосования
+let votesData = {
+    yes: 0,
+    no: 0,
+    abstain: 0,
+    userVote: null
+};
+
+// Загрузка данных из localStorage
+function loadVotes() {
+    const saved = localStorage.getItem('votingSiteData');
+    if (saved) {
+        votesData = JSON.parse(saved);
+    } else {
+        // Генерируем начальные значения
+        votesData.yes = Math.floor(Math.random() * 100) + 50;
+        votesData.no = Math.floor(Math.random() * 100) + 30;
+        votesData.abstain = Math.floor(Math.random() * 100) + 20;
+    }
+    updateDisplay();
+}
+
+// Сохранение данных
+function saveVotes() {
+    localStorage.setItem('votingSiteData', JSON.stringify(votesData));
+}
+
+// Обновление голосов
+function updateVotes(value) {
+    const prevVote = votesData.userVote;
+    
+    // Если пользователь уже голосовал, вычитаем старый голос
+    if (prevVote && votesData[prevVote] > 0) {
+        votesData[prevVote]--;
+    }
+    
+    // Добавляем новый голос
+    votesData[value]++;
+    votesData.userVote = value;
+    
+    saveVotes();
+    updateDisplay();
+    showVoteNotification(value);
+}
+
+// Отправка голоса
+function submitVote() {
+    if (!votesData.userVote) {
+        showNotification('Пожалуйста, выберите вариант ответа', 'warning');
+        return;
+    }
+
+    showNotification('✓ Ваш голос принят', 'success');
+    
+    // Отправляем данные на сервер (в реальности)
+    console.log('Голос отправлен:', votesData);
+}
+
+// Очистка результатов
+function resetVotes() {
+    if (confirm('Вы уверены, что хотите очистить все результаты голосования?')) {
+        votesData = { yes: 0, no: 0, abstain: 0, userVote: null };
+        saveVotes();
+        updateDisplay();
+        document.querySelectorAll('input[name="voteSite"]').forEach(input => input.checked = false);
+        showNotification('Результаты голосования очищены', 'info');
+    }
+}
+
+// Закрытие виджета
+function closeVoting() {
+    const widget = document.getElementById('votingWidget');
+    widget.style.animation = 'slideDown 0.5s ease forwards';
+    setTimeout(() => {
+        widget.style.display = 'none';
+    }, 500);
+}
+
+// Показать виджет
+function showVoting() {
+    const widget = document.getElementById('votingWidget');
+    widget.style.display = 'block';
+    widget.style.animation = 'slideUp 0.5s ease';
+}
+
+// Обновление отображения
+function updateDisplay() {
+    const total = votesData.yes + votesData.no + votesData.abstain;
+    
+    // Обновляем счётчики
+    document.getElementById('countYes').textContent = votesData.yes;
+    document.getElementById('countNo').textContent = votesData.no;
+    document.getElementById('countAbstain').textContent = votesData.abstain;
+    
+    // Обновляем прогресс-бары
+    if (total > 0) {
+        const yesPercent = (votesData.yes / total) * 100;
+        const noPercent = (votesData.no / total) * 100;
+        const abstainPercent = (votesData.abstain / total) * 100;
+        
+        document.getElementById('progressYes').style.setProperty('--progress-width', yesPercent + '%');
+        document.getElementById('progressNo').style.setProperty('--progress-width', noPercent + '%');
+        document.getElementById('progressAbstain').style.setProperty('--progress-width', abstainPercent + '%');
+        
+        // Добавляем CSS переменную
+        if (!document.getElementById('progress-style')) {
+            const style = document.createElement('style');
+            style.id = 'progress-style';
+            style.textContent = `
+                .progress-bar::after {
+                    width: var(--progress-width, 0%) !important;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Обновляем статистику
+        document.getElementById('statsText').innerHTML = 
+            `Всего голосов: <strong>${total}</strong>`;
+        
+        document.getElementById('percentText').innerHTML = 
+            `Да: <strong>${yesPercent.toFixed(1)}%</strong> | Нет: <strong>${noPercent.toFixed(1)}%</strong> | Воздержаться: <strong>${abstainPercent.toFixed(1)}%</strong>`;
+    }
+}
+
+// Уведомление о голосе
+function showVoteNotification(value) {
+    const messages = {
+        yes: '🗳️ Спасибо! Вы проголосовали за закрытие',
+        no: '🗳️ Спасибо! Вы проголосовали за сохранение',
+        abstain: '🗳️ Спасибо! Вы воздержались'
+    };
+    
+    showNotification(messages[value], 'info');
+}
+
+// Система уведомлений
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 15px 25px;
+        background: ${type === 'success' ? '#10b981' : type === 'warning' ? '#f59e0b' : '#3b82f6'};
+        color: white;
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 10001;
+        animation: slideDown 0.3s ease;
+        font-weight: 500;
+    `;
+    
+    notification.textContent = message;
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+        notification.style.animation = 'slideUp 0.3s ease forwards';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// Добавляем анимации
+const animStyle = document.createElement('style');
+animStyle.textContent = `
+    @keyframes slideDown {
+        from {
+            transform: translateX(-50%) translateY(-100px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideUp {
+        from {
+            opacity: 1;
+        }
+        to {
+            transform: translateY(400px);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(animStyle);
+
+// Инициализация при загрузке
+document.addEventListener('DOMContentLoaded', loadVotes);
+</script>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Роскомнадзор - Информационный портал</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>📡 Роскомнадзор</h1>
+                <p>Федеральная служба по надзору в сфере связи, информационных технологий и массовых коммуникаций</p>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-btn active" onclick="switchTab('info')">О службе</button>
+            <button class="nav-btn" onclick="switchTab('functions')">Функции</button>
+            <button class="nav-btn" onclick="switchTab('history')">История</button>
+            <button class="nav-btn" onclick="switchTab('structure')">Структура</button>
+            <button class="nav-btn" onclick="switchTab('regulations')">Нормативные акты</button>
+            <button class="nav-btn" onclick="switchTab('contacts')">Контакты</button>
+        </nav>
+
+        <!-- О СЛУЖБЕ -->
+        <section id="info" class="tab-content active">
+            <h2>О Федеральной службе Роскомнадзор</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🏢 Основная информация</h3>
+                    <ul>
+                        <li><strong>Полное название:</strong> Федеральная служба по надзору в сфере связи, информационных технологий и массовых коммуникаций</li>
+                        <li><strong>Сокращённое название:</strong> Роскомнадзор</li>
+                        <li><strong>Основана:</strong> 1995 год</li>
+                        <li><strong>Статус:</strong> Федеральное агентство</li>
+                        <li><strong>Подчинение:</strong> Министерство цифрового развития, связи и массовых коммуникаций РФ</li>
+                        <li><strong>Директор:</strong> Андрей Липов</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>📍 Местоположение</h3>
+                    <ul>
+                        <li><strong>Главный офис:</strong> Москва</li>
+                        <li><strong>Адрес:</strong> ул. Неглинная, д. 12</li>
+                        <li><strong>Телефон:</strong> +7 (495) 633-14-07</li>
+                        <li><strong>Сайт:</strong> www.rkn.gov.ru</li>
+                        <li><strong>Региональные офисы:</strong> В каждом федеральном округе</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>🎯 Миссия</h3>
+                    <p>Защита прав граждан и организаций в сфере связи, информационных технологий и массовых коммуникаций, а также обеспечение информационной безопасности Российской Федерации.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>✓ Основные задачи</h3>
+                    <ul>
+                        <li>Надзор над телекоммуникационными сетями</li>
+                        <li>Контроль соблюдения законодательства в области ИТ</li>
+                        <li>Защита детей от вредоносной информации</li>
+                        <li>Обеспечение информационной безопасности</li>
+                        <li>Регулирование массовых коммуникаций</li>
+                        <li>Контроль персональных данных</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ФУНКЦИИ -->
+        <section id="functions" class="tab-content">
+            <h2>Функции и полномочия Роскомнадзора</h2>
+            
+            <div class="functions-grid">
+                <div class="function-card">
+                    <h3>📶 Телекоммуникации</h3>
+                    <ul>
+                        <li>Лицензирование операторов связи</li>
+                        <li>Выдача номеров абонентам</li>
+                        <li>Контроль качества услуг</li>
+                        <li>Надзор над инфраструктурой</li>
+                        <li>Разрешение споров между операторами</li>
+                    </ul>
+                </div>
+
+                <div class="function-card">
+                    <h3>🔒 Безопасность информации</h3>
+                    <ul>
+                        <li>Блокирование опасных сайтов</li>
+                        <li>Противодействие терроризму</li>
+                        <li>Защита от экстремизма</li>
+                        <li>Борьба с детской порнографией</li>
+                        <li>Контроль фишинговых ресурсов</li>
+                    </ul>
+                </div>
+
+                <div class="function-card">
+                    <h3>👶 Защита детей</h3>
+                    <ul>
+                        <li>Недопущение доступа к вредоносной информации</li>
+                        <li>Защита от контента для взрослых</li>
+                        <li>Борьба с кибербуллингом</li>
+                        <li>Проверка сайтов на безопасность</li>
+                        <li>Ведение реестра запрещённых сайтов</li>
+                    </ul>
+                </div>
+
+                <div class="function-card">
+                    <h3>📱 Интернет-провайдеры</h3>
+                    <ul>
+                        <li>Выдача лицензий на услуги</li>
+                        <li>Контроль технических стандартов</li>
+                        <li>Проверка соответствия требованиям</li>
+                        <li>Наложение штрафов за нарушения</li>
+                        <li>Обеспечение прозрачности тарифов</li>
+                    </ul>
+                </div>
+
+                <div class="function-card">
+                    <h3>📡 Радиочастотный спектр</h3>
+                    <ul>
+                        <li>Распределение частот</li>
+                        <li>Лицензирование радиостанций</li>
+                        <li>Контроль использования спектра</li>
+                        <li>Борьба с помехами</li>
+                        <li>Планирование частотного ресурса</li>
+                    </ul>
+                </div>
+
+                <div class="function-card">
+                    <h3>🏛️ СМИ и медиа</h3>
+                    <ul>
+                        <li>Выдача лицензий вещателям</li>
+                        <li>Контроль содержания программ</li>
+                        <li>Проверка соблюдения стандартов</li>
+                        <li>Рассмотрение жалоб</li>
+                        <li>Надзор за объёмом рекламы</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ИСТОРИЯ -->
+        <section id="history" class="tab-content">
+            <h2>История развития Роскомнадзора</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">1995 год</div>
+                    <div class="timeline-content">
+                        <h4>Создание Роскомнадзора</h4>
+                        <p>Основана Федеральная служба по надзору в сфере связи и массовых коммуникаций как часть реформ телекоммуникационного сектора России.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2000 год</div>
+                    <div class="timeline-content">
+                        <h4>Первые интернет-функции</h4>
+                        <p>Роскомнадзор начинает осуществлять надзор над интернет-провайдерами и получает функции по контролю онлайн-контента.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2008 год</div>
+                    <div class="timeline-content">
+                        <h4>Расширение полномочий</h4>
+                        <p>Организация получает дополнительные функции по защите детей и контролю вредоносной информации в интернете.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2012 год</div>
+                    <div class="timeline-content">
+                        <h4>Закон об усилении контроля</h4>
+                        <p>Принят закон, расширивший полномочия Роскомнадзора по блокированию сайтов с экстремистским контентом и материалами о наркотиках.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2015 год</div>
+                    <div class="timeline-content">
+                        <h4>Формирование реестров</h4>
+                        <p>Создаются реестры запрещённых сайтов, организаций и материалов, основанные на судебных решениях.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2019 год</div>
+                    <div class="timeline-content">
+                        <h4>Современные технологии</h4>
+                        <p>Роскомнадзор внедряет новые технологии контроля и мониторинга, включая DPI (Deep Packet Inspection).</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2024 год</div>
+                    <div class="timeline-content">
+                        <h4>Цифровизация процессов</h4>
+                        <p>Продолжается модернизация систем контроля и расширение взаимодействия с международными регуляторами.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СТРУКТУРА -->
+        <section id="structure" class="tab-content">
+            <h2>Организационная структура</h2>
+            
+            <div class="structure-container">
+                <div class="structure-card main-card">
+                    <h3>Руководство</h3>
+                    <div class="position">
+                        <strong>Директор</strong>
+                        <p>Отвечает за общее руководство и представление организации</p>
+                    </div>
+                    <div class="position">
+                        <strong>Первый заместитель директора</strong>
+                        <p>Координирует работу основных департаментов</p>
+                    </div>
+                </div>
+
+                <div class="structure-grid">
+                    <div class="structure-card">
+                        <h4>🏛️ Департамент массовых коммуникаций</h4>
+                        <p>Надзор над ТВ, радио и прессой</p>
+                    </div>
+                    <div class="structure-card">
+                        <h4>📡 Департамент связи</h4>
+                        <p>Контроль телекоммуникационного сектора</p>
+                    </div>
+                    <div class="structure-card">
+                        <h4>🔒 Департамент информационной безопасности</h4>
+                        <p>Защита от киберугроз и вредоноса</p>
+                    </div>
+                    <div class="structure-card">
+                        <h4>📊 Департамент администрирования</h4>
+                        <p>Финансовое и хозяйственное обеспечение</p>
+                    </div>
+                    <div class="structure-card">
+                        <h4>⚖️ Департамент правовой поддержки</h4>
+                        <p>Нормативное и юридическое обеспечение</p>
+                    </div>
+                    <div class="structure-card">
+                        <h4>👥 Отдел человеческих ресурсов</h4>
+                        <p>Работа с персоналом</p>
+                    </div>
+                </div>
+
+                <div class="regional-structure">
+                    <h3>Региональные структуры</h3>
+                    <div class="regions-grid">
+                        <div class="region-item">
+                            <strong>Представительства в округах</strong>
+                            <p>8 федеральных округов</p>
+                        </div>
+                        <div class="region-item">
+                            <strong>Офисы в субъектах</strong>
+                            <p>83 региональных офиса</p>
+                        </div>
+                        <div class="region-item">
+                            <strong>Инспекции</strong>
+                            <p>На местном уровне</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- НОРМАТИВНЫЕ АКТЫ -->
+        <section id="regulations" class="tab-content">
+            <h2>Нормативно-правовая база</h2>
+            
+            <div class="regulations-container">
+                <div class="regulation-section">
+                    <h3>⚖️ Основные федеральные законы</h3>
+                    <div class="regulation-list">
+                        <div class="regulation-item">
+                            <strong>Федеральный закон № 126-ФЗ от 2003 года</strong>
+                            <p>"О связи" - основной закон, определяющий полномочия Роскомнадзора в области телекоммуникаций</p>
+                        </div>
+                        <div class="regulation-item">
+                            <strong>Федеральный закон № 149-ФЗ от 2006 года</strong>
+                            <p>"Об информации, информационных технологиях и защите информации" - регулирует интернет-сектор</p>
+                        </div>
+                        <div class="regulation-item">
+                            <strong>Федеральный закон № 152-ФЗ от 2006 года</strong>
+                            <p>"О персональных данных" - установить требования по защите персональных данных граждан</p>
+                        </div>
+                        <div class="regulation-item">
+                            <strong>Федеральный закон № 436-ФЗ от 2010 года</strong>
+                            <p>"О защите детей от информации, причиняющей вред их здоровью и развитию"</p>
+                        </div>
+                        <div class="regulation-item">
+                            <strong>Федеральный закон № 114-ФЗ от 1997 года</strong>
+                            <p>"О противодействии экстремистской деятельности" - борьба с экстремизмом в сети</p>
+                        </div>
+                        <div class="regulation-item">
+                            <strong>Федеральный закон № 35-ФЗ от 1994 года</strong>
+                            <p>"Об информации, информационных технологиях и защите информации"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="regulation-section">
+                    <h3>📋 Постановления Правительства РФ</h3>
+                    <div class="regulation-list">
+                        <div class="regulation-item">
+                            <strong>Постановление № 1313 от 2013 года</strong>
+                            <p>Об утверждении Положения о Роскомнадзоре</p>
+                        </div>
+                        <div class="regulation-item">
+                            <strong>Постановление № 485 от 2012 года</strong>
+                            <p>О Реестре доменных имен, позволяющих осуществлять розничную торговлю алкогольной продукцией в интернете</p>
+                        </div>
+                        <div class="regulation-item">
+                            <strong>Постановление № 582 от 2014 года</strong>
+                            <p>Об утверждении требований к средствам контроля доступа к сайтам в интернете</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="regulation-section">
+                    <h3>🌍 Международные соглашения</h3>
+                    <div class="regulation-list">
+                        <div class="regulation-item">
+                            <p>Роскомнадзор взаимодействует с международными организациями:</p>
+                            <ul style="margin-top: 10px;">
+                                <li>МСЭ (Международный союз электросвязи)</li>
+                                <li>Советом Европы</li>
+                                <li>ШОС (Организация сотрудничества Шанхайская)</li>
+                                <li>БРИКС</li>
+                                <li>Национальными регуляторами других стран</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- КОНТАКТЫ -->
+        <section id="contacts" class="tab-content">
+            <h2>Контакты и взаимодействие</h2>
+            
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <h3>📞 Основные контакты</h3>
+                    <ul>
+                        <li><strong>Адрес:</strong> 101000, Москва, ул. Неглинная, д. 12</li>
+                        <li><strong>Телефон общий:</strong> +7 (495) 633-14-07</li>
+                        <li><strong>Факс:</strong> +7 (495) 621-94-48</li>
+                        <li><strong>Email:</strong> info@rkn.gov.ru</li>
+                        <li><strong>Сайт:</strong> www.rkn.gov.ru</li>
+                    </ul>
+                </div>
+
+                <div class="contact-card">
+                    <h3>📱 Горячие линии</h3>
+                    <ul>
+                        <li><strong>Жалобы на контент:</strong> www.rkn.gov.ru/contacts/complaints</li>
+                        <li><strong>Защита детей:</strong> +7 (495) 633-14-07</li>
+                        <li><strong>Техподдержка:</strong> support@rkn.gov.ru</li>
+                        <li><strong>Правовая помощь:</strong> legal@rkn.gov.ru</li>
+                        <li><strong>Лицензирование:</strong> license@rkn.gov.ru</li>
+                    </ul>
+                </div>
+
+                <div class="contact-card">
+                    <h3>🌐 Интернет-сервисы</h3>
+                    <ul>
+                        <li><strong>Личный кабинет:</strong> Реестр ограничений</li>
+                        <li><strong>Отправка жалоб:</strong> Онлайн-форма</li>
+                        <li><strong>Проверка статуса:</strong> Отслеживание запросов</li>
+                        <li><strong>База данных:</strong> Публичные реестры</li>
+                        <li><strong>Статистика:</strong> Открытые данные</li>
+                    </ul>
+                </div>
+
+                <div class="contact-card">
+                    <h3>🏢 Региональные офисы</h3>
+                    <ul>
+                        <li><strong>Северо-Западный ФО:</strong> Санкт-Петербург</li>
+                        <li><strong>Приволжский ФО:</strong> Нижний Новгород</li>
+                        <li><strong>Уральский ФО:</strong> Екатеринбург</li>
+                        <li><strong>Сибирский ФО:</strong> Новосибирск</li>
+                        <li><strong>Дальневосточный ФО:</strong> Владивосток</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="contact-form-section">
+                <h3>✉️ Форма обратной связи</h3>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label>Ваше имя:</label>
+                        <input type="text" placeholder="Введите имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" placeholder="Введите email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Тема обращения:</label>
+                        <select required>
+                            <option>Выберите тему</option>
+                            <option>Вопрос о лицензировании</option>
+                            <option>Жалоба на контент</option>
+                            <option>Техническая проблема</option>
+                            <option>Правовой вопрос</option>
+                            <option>Прочее</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Текст сообщения:</label>
+                        <textarea placeholder="Введите ваше сообщение" rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Отправить</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Информационный портал о Роскомнадзоре. Все права защищены.</p>
+        <p>Официальный сайт: <strong>www.rkn.gov.ru</strong></p>
+    </footer>
+
+    <!-- Плашка голосования -->
+    <div id="votingWidget" class="voting-widget">
+        <div class="voting-container">
+            <div class="voting-header">
+                <h3>📊 Голосование</h3>
+                <button class="close-btn" onclick="closeVoting()">✕</button>
+            </div>
+            
+            <div class="voting-question">
+                <p>Вы хотите закрыть этот сайт?</p>
+            </div>
+
+            <div class="voting-options">
+                <div class="vote-option">
+                    <input type="radio" id="voteYes" name="voteSite" value="yes" onchange="updateVotes('yes')">
+                    <label for="voteYes">
+                        <span class="vote-label">👍 Да, закрыть</span>
+                        <span class="vote-count" id="countYes">0</span>
+                    </label>
+                </div>
+
+                <div class="vote-option">
+                    <input type="radio" id="voteNo" name="voteSite" value="no" onchange="updateVotes('no')">
+                    <label for="voteNo">
+                        <span class="vote-label">👎 Нет, оставить</span>
+                        <span class="vote-count" id="countNo">0</span>
+                    </label>
+                </div>
+
+                <div class="vote-option">
+                    <input type="radio" id="voteAbstain" name="voteSite" value="abstain" onchange="updateVotes('abstain')">
+                    <label for="voteAbstain">
+                        <span class="vote-label">🤷 Воздержаться</span>
+                        <span class="vote-count" id="countAbstain">0</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="voting-results">
+                <div class="progress-bar" id="progressYes"></div>
+                <div class="progress-bar" id="progressNo"></div>
+                <div class="progress-bar" id="progressAbstain"></div>
+            </div>
+
+            <div class="voting-stats">
+                <p id="statsText">Всего голосов: <strong>0</strong></p>
+                <p id="percentText"></p>
+            </div>
+
+            <div class="voting-footer">
+                <button class="btn-reset" onclick="resetVotes()">Очистить результаты</button>
+                <button class="btn-submit" onclick="submitVote()">Отправить голос</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="roskom-script.js"></script>
+    <script src="voting-script.js"></script>
+</body>
+</html>

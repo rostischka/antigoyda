@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бар - Управление и Расчёты</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍹 БАР "ELITE" 🍹</h1>
+            <p>Система управления и расчётов</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-btn active" onclick="switchTab('structure')">Структура</button>
+            <button class="nav-btn" onclick="switchTab('finances')">Финансы</button>
+            <button class="nav-btn" onclick="switchTab('visitors')">Посетители</button>
+            <button class="nav-btn" onclick="switchTab('menu')">Меню</button>
+            <button class="nav-btn" onclick="switchTab('schedule')">График работы</button>
+        </nav>
+
+        <!-- СТРУКТУРА БАРА -->
+        <section id="structure" class="tab-content active">
+            <h2>Структура Бара</h2>
+            <div class="structure-grid">
+                <div class="info-card">
+                    <h3>📍 Основная информация</h3>
+                    <ul>
+                        <li><strong>Название:</strong> БАР "ELITE"</li>
+                        <li><strong>Категория:</strong> Премиум бар</li>
+                        <li><strong>Площадь:</strong> 150 м²</li>
+                        <li><strong>Максимум мест:</strong> 80 посетителей</li>
+                        <li><strong>Адрес:</strong> ул. Центральная, 25</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>👥 Персонал</h3>
+                    <ul>
+                        <li><strong>Управляющий:</strong> 1</li>
+                        <li><strong>Барменов:</strong> 3</li>
+                        <li><strong>Официантов:</strong> 4</li>
+                        <li><strong>Кухонный персонал:</strong> 2</li>
+                        <li><strong>Уборщиков:</strong> 2</li>
+                        <li><strong>Охранник:</strong> 1</li>
+                        <li><strong>Итого:</strong> 13 человек</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>🛋️ Зоны бара</h3>
+                    <ul>
+                        <li><strong>Бар:</strong> 20 мест</li>
+                        <li><strong>Столики:</strong> 40 мест</li>
+                        <li><strong>VIP зона:</strong> 15 мест</li>
+                        <li><strong>Танцпол:</strong> 5 мест (стоя)</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>🏢 Оборудование</h3>
+                    <ul>
+                        <li>Барная стойка с холодильниками</li>
+                        <li>Кофе-машина</li>
+                        <li>Мини-кухня</li>
+                        <li>Звуковая система</li>
+                        <li>Видеопроекторы</li>
+                        <li>Холодильники для напитков (3)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ФИНАНСЫ -->
+        <section id="finances" class="tab-content">
+            <h2>Финансовые Расчёты</h2>
+            
+            <div class="calc-section">
+                <h3>📊 Расчётная модель месячных расходов</h3>
+                
+                <div class="calc-form">
+                    <div class="form-group">
+                        <label>Количество рабочих дней в месяц:</label>
+                        <input type="number" id="workDays" value="25" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Среднее количество посетителей в день:</label>
+                        <input type="number" id="avgVisitors" value="45" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Средняя сумма чека (руб.):</label>
+                        <input type="number" id="avgCheck" value="800" min="1">
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="calculateFinances()">Рассчитать</button>
+
+                <div id="financesResult" class="result-block">
+                    <!-- Результаты появятся здесь -->
+                </div>
+
+                <div class="finances-info">
+                    <h4>💰 Статьи расходов:</h4>
+                    <table class="finances-table">
+                        <tr>
+                            <th>Статья расхода</th>
+                            <th>Месячная стоимость (руб.)</th>
+                            <th>Описание</th>
+                        </tr>
+                        <tr>
+                            <td>Зарплата персонала</td>
+                            <td>540 000</td>
+                            <td>13 человек × средняя 41 538 руб.</td>
+                        </tr>
+                        <tr>
+                            <td>Аренда помещения</td>
+                            <td>150 000</td>
+                            <td>150 м² × 1000 руб./м² в месяц</td>
+                        </tr>
+                        <tr>
+                            <td>Закупка напитков</td>
+                            <td>180 000</td>
+                            <td>Алкоголь, пиво, ликёры</td>
+                        </tr>
+                        <tr>
+                            <td>Закупка продуктов</td>
+                            <td>90 000</td>
+                            <td>Закуски, ингредиенты</td>
+                        </tr>
+                        <tr>
+                            <td>Коммунальные услуги</td>
+                            <td>25 000</td>
+                            <td>Электричество, вода, отопление</td>
+                        </tr>
+                        <tr>
+                            <td>Интернет и телефон</td>
+                            <td>3 000</td>
+                            <td>Связь и технологии</td>
+                        </tr>
+                        <tr>
+                            <td>Страховка и лицензии</td>
+                            <td>20 000</td>
+                            <td>Лицензия на продажу алкоголя</td>
+                        </tr>
+                        <tr>
+                            <td>Реклама и маркетинг</td>
+                            <td>30 000</td>
+                            <td>Соц. сети, афиши, промо</td>
+                        </tr>
+                        <tr>
+                            <td>Хозяйственные нужды</td>
+                            <td>15 000</td>
+                            <td>Моющие средства, бумага</td>
+                        </tr>
+                        <tr>
+                            <td>Ремонт и обслуживание</td>
+                            <td>20 000</td>
+                            <td>ТО оборудования</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>ИТОГО РАСХОДОВ:</strong></td>
+                            <td><strong>1 073 000</strong></td>
+                            <td><strong>В месяц</strong></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="profitability-info">
+                    <h4>📈 Расчёт рентабельности:</h4>
+                    <p><strong>При 45 посетителях в день × 25 дней = 1125 посетителей в месяц</strong></p>
+                    <p><strong>Доход: 1125 × 800 руб. = 900 000 руб. (минимум без спецпредложений)</strong></p>
+                    <p style="color: #d32f2f;"><strong>⚠️ Без учёта спецпредложений - убыток!</strong></p>
+                    <p><strong>Для достижения прибыльности нужно:</strong></p>
+                    <ul>
+                        <li>✓ Увеличить среднюю сумму чека до 1200 руб. (коктейли + закуски)</li>
+                        <li>✓ Привлечь 65-70 посетителей в день</li>
+                        <li>✓ Работать 7 дней в неделю (не 5)</li>
+                        <li>✓ Организовать вечеринки и события (выручка +50%)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПОСЕТИТЕЛИ -->
+        <section id="visitors" class="tab-content">
+            <h2>Управление Посетителями</h2>
+            
+            <div class="visitors-section">
+                <div class="form-group" style="max-width: 400px; margin-bottom: 20px;">
+                    <label>Дата:</label>
+                    <input type="date" id="visitorDate">
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Вместимость</h4>
+                        <p class="big-number">80</p>
+                        <p class="small-text">максимум мест</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Текущие посетители</h4>
+                        <p class="big-number" id="currentVisitors">0</p>
+                        <p class="small-text">заполнено</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Свободные места</h4>
+                        <p class="big-number" id="freeSeats">80</p>
+                        <p class="small-text">доступно</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Заполненность</h4>
+                        <p class="big-number" id="fillPercentage">0%</p>
+                        <p class="small-text">от вместимости</p>
+                    </div>
+                </div>
+
+                <div class="visitors-controls">
+                    <button class="btn-secondary" onclick="addVisitors()">+ Добавить посетителей</button>
+                    <button class="btn-danger" onclick="removeVisitors()">- Убыл посетитель</button>
+                    <button class="btn-primary" onclick="resetVisitors()">Очистить</button>
+                </div>
+
+                <div class="form-group" style="max-width: 200px; margin-top: 20px;">
+                    <label>Количество (шт):</label>
+                    <input type="number" id="visitorCount" value="1" min="1" max="80">
+                </div>
+
+                <div class="chart-container">
+                    <h4>📊 График заполненности по часам</h4>
+                    <div id="occupancyChart" class="occupancy-chart">
+                        <div class="chart-placeholder">Диаграмма загружается...</div>
+                    </div>
+                </div>
+
+                <div class="visitors-table-section">
+                    <h4>Посещаемость по дням недели (среднее):</h4>
+                    <table class="data-table">
+                        <tr>
+                            <th>День недели</th>
+                            <th>Среднее посетителей</th>
+                            <th>Пик (час)</th>
+                            <th>Выручка (руб.)</th>
+                        </tr>
+                        <tr>
+                            <td>Понедельник</td>
+                            <td>30</td>
+                            <td>21:00</td>
+                            <td>24 000</td>
+                        </tr>
+                        <tr>
+                            <td>Вторник</td>
+                            <td>28</td>
+                            <td>20:30</td>
+                            <td>22 400</td>
+                        </tr>
+                        <tr>
+                            <td>Среда</td>
+                            <td>35</td>
+                            <td>22:00</td>
+                            <td>28 000</td>
+                        </tr>
+                        <tr>
+                            <td>Четверг</td>
+                            <td>50</td>
+                            <td>23:00</td>
+                            <td>40 000</td>
+                        </tr>
+                        <tr>
+                            <td>Пятница</td>
+                            <td>75</td>
+                            <td>23:30</td>
+                            <td>60 000</td>
+                        </tr>
+                        <tr>
+                            <td>Суббота</td>
+                            <td>80</td>
+                            <td>00:00</td>
+                            <td>64 000</td>
+                        </tr>
+                        <tr>
+                            <td>Воскресенье</td>
+                            <td>45</td>
+                            <td>22:00</td>
+                            <td>36 000</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>ИТОГО в неделю:</strong></td>
+                            <td><strong>343</strong></td>
+                            <td colspan="2"><strong>274 400 руб.</strong></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- МЕНЮ -->
+        <section id="menu" class="tab-content">
+            <h2>Меню Бара</h2>
+            
+            <div class="menu-grid">
+                <div class="menu-section">
+                    <h3>🍷 Алкогольные напитки</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <span class="item-name">Мартини Экстра Драй</span>
+                            <span class="item-price">350 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Маргарита</span>
+                            <span class="item-price">380 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Мохито</span>
+                            <span class="item-price">320 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Пина-Колада</span>
+                            <span class="item-price">360 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Долгий Остров Ледяной Чай</span>
+                            <span class="item-price">400 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Виски с содой</span>
+                            <span class="item-price">250 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Пиво (0,5л)</span>
+                            <span class="item-price">180 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Вино красное (бокал)</span>
+                            <span class="item-price">280 руб.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <h3>☕ Безалкогольные напитки</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <span class="item-name">Капучино</span>
+                            <span class="item-price">150 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Латте</span>
+                            <span class="item-price">160 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Сок свежевыжатый</span>
+                            <span class="item-price">200 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Лимонад домашний</span>
+                            <span class="item-price">120 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Ирландский кофе (без алкоголя)</span>
+                            <span class="item-price">170 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Вода минеральная</span>
+                            <span class="item-price">80 руб.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <h3>🍖 Закуски и Закусочные</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <span class="item-name">Крылья в острой глазури</span>
+                            <span class="item-price">290 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Картофель фри</span>
+                            <span class="item-price">180 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Сырное ассорти</span>
+                            <span class="item-price">380 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Оливки маринованные</span>
+                            <span class="item-price">150 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Креветки в чесночном соусе</span>
+                            <span class="item-price">450 руб.</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Гуакамоле с чипсами</span>
+                            <span class="item-price">220 руб.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <h3>🎉 Специальные предложения</h3>
+                    <div class="menu-items">
+                        <div class="menu-item special">
+                            <span class="item-name">Happy Hour (17:00-19:00)</span>
+                            <span class="item-price">-30% на коктейли</span>
+                        </div>
+                        <div class="menu-item special">
+                            <span class="item-name">Комбо "Вечеринка"</span>
+                            <span class="item-price">3 коктейля + закуска = 1 500 руб.</span>
+                        </div>
+                        <div class="menu-item special">
+                            <span class="item-name">Пивной набор (4 пива)</span>
+                            <span class="item-price">600 руб. (-20%)</span>
+                        </div>
+                        <div class="menu-item special">
+                            <span class="item-name">Романтический ужин (2 персоны)</span>
+                            <span class="item-price">2 коктейля + сырное ассорти = 1 200 руб.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-stats">
+                <h4>📊 Аналитика меню:</h4>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <strong>Среднее потребление на посетителя:</strong> 1.2 позиции
+                    </div>
+                    <div class="stat-item">
+                        <strong>Средний чек:</strong> 800 руб.
+                    </div>
+                    <div class="stat-item">
+                        <strong>Наиболее популярное:</strong> Пиво, Мохито, Картофель фри
+                    </div>
+                    <div class="stat-item">
+                        <strong>Маржа по позициям:</strong> 40-60%
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ГРАФИК РАБОТЫ -->
+        <section id="schedule" class="tab-content">
+            <h2>График работы и персонала</h2>
+            
+            <div class="schedule-container">
+                <div class="schedule-info">
+                    <h3>⏰ Режим работы</h3>
+                    <table class="schedule-table">
+                        <tr>
+                            <th>День недели</th>
+                            <th>Время открытия</th>
+                            <th>Время закрытия</th>
+                            <th>Часов в день</th>
+                            <th>Персонал</th>
+                        </tr>
+                        <tr>
+                            <td>Понедельник - Среда</td>
+                            <td>17:00</td>
+                            <td>02:00</td>
+                            <td>9 часов</td>
+                            <td>6 человек</td>
+                        </tr>
+                        <tr>
+                            <td>Четверг</td>
+                            <td>17:00</td>
+                            <td>03:00</td>
+                            <td>10 часов</td>
+                            <td>8 человек</td>
+                        </tr>
+                        <tr>
+                            <td>Пятница</td>
+                            <td>16:00</td>
+                            <td>04:00</td>
+                            <td>12 часов</td>
+                            <td>10 человек</td>
+                        </tr>
+                        <tr>
+                            <td>Суббота</td>
+                            <td>15:00</td>
+                            <td>05:00</td>
+                            <td>14 часов</td>
+                            <td>12 человек</td>
+                        </tr>
+                        <tr>
+                            <td>Воскресенье</td>
+                            <td>17:00</td>
+                            <td>02:00</td>
+                            <td>9 часов</td>
+                            <td>7 человек</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="2"><strong>ИТОГО в неделю:</strong></td>
+                            <td colspan="3"><strong>54 часа работы</strong></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="staff-schedule">
+                    <h3>👥 Распределение персонала</h3>
+                    <div class="staff-info">
+                        <div class="staff-card">
+                            <h4>Управляющий</h4>
+                            <p>1 человек</p>
+                            <p class="small-text">Ежедневно с 16:00 до закрытия</p>
+                            <p class="salary">40 000 руб./месяц</p>
+                        </div>
+                        <div class="staff-card">
+                            <h4>Бармены</h4>
+                            <p>3 человека</p>
+                            <p class="small-text">Сменная работа по графику</p>
+                            <p class="salary">40 000 руб./месяц каждый</p>
+                        </div>
+                        <div class="staff-card">
+                            <h4>Официанты</h4>
+                            <p>4 человека</p>
+                            <p class="small-text">Основной и запасной персонал</p>
+                            <p class="salary">35 000 руб./месяц каждый</p>
+                        </div>
+                        <div class="staff-card">
+                            <h4>Кухонный персонал</h4>
+                            <p>2 человека</p>
+                            <p class="small-text">Повар и помощник</p>
+                            <p class="salary">38 000 руб./месяц каждый</p>
+                        </div>
+                        <div class="staff-card">
+                            <h4>Уборщики</h4>
+                            <p>2 человека</p>
+                            <p class="small-text">Дневная и ночная смена</p>
+                            <p class="salary">25 000 руб./месяц каждый</p>
+                        </div>
+                        <div class="staff-card">
+                            <h4>Охранник</h4>
+                            <p>1 человек</p>
+                            <p class="small-text">Вход и безопасность</p>
+                            <p class="salary">32 000 руб./месяц</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="events-section">
+                    <h3>🎪 Специальные события и ночи</h3>
+                    <div class="events-list">
+                        <div class="event-item">
+                            <strong>Четверг - Женская ночь</strong>
+                            <p>Девушкам - первый напиток со скидкой 50%, выручка +60%</p>
+                        </div>
+                        <div class="event-item">
+                            <strong>Пятница - DJnight</strong>
+                            <p>Живой DJ, танцы, конкурсы, выручка +75%</p>
+                        </div>
+                        <div class="event-item">
+                            <strong>Суббота - Live музыка</strong>
+                            <p>Живой исполнитель, выручка +80%</p>
+                        </div>
+                        <div class="event-item">
+                            <strong>Первая суббота месяца - Тематическая вечеринка</strong>
+                            <p>Тематический дизайн, конкурсы, выручка +100%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
